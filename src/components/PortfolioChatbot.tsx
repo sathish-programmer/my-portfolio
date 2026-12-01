@@ -31,7 +31,7 @@ const QUICK_PROMPTS = [
 const INITIAL_MESSAGE: ChatMessage = {
   id: 'welcome',
   role: 'assistant',
-  text: `Hi! I'm Nova, the portfolio guide. Ask me anything about Sathish's 7.5+ years in FinTech, NestJS/Node.js & AWS architecture, SilaiMart webstore, npm packages, or grab his resume.`,
+  text: `Hi! I'm KSK, your portfolio assistant. Ask me anything about Sathish's 7.5+ years in FinTech, NestJS/Node.js & AWS architecture, SilaiMart webstore, npm packages, or grab his resume.`,
 };
 
 function generateReply(query: string): Omit<ChatMessage, 'id' | 'role'> {
@@ -198,7 +198,7 @@ export function PortfolioChatbot({ onOpenResume }: PortfolioChatbotProps) {
               <DeveloperAvatar size="sm" />
               <div>
                 <div className="flex items-center gap-1.5">
-                  <p className="font-display text-sm font-bold">Nova Guide</p>
+                  <p className="font-display text-sm font-bold">Ask KSK</p>
                   <span
                     className="rounded-full px-1.5 py-0.5 font-mono text-[9px] font-bold"
                     style={{ backgroundColor: 'var(--lime)', color: '#0a0a0a' }}
@@ -392,7 +392,7 @@ export function PortfolioChatbot({ onOpenResume }: PortfolioChatbotProps) {
           {open ? <X className="h-4 w-4" /> : <MessageSquare className="h-4 w-4" />}
         </span>
         <span className="flex items-center gap-1.5 pr-1 text-xs font-bold">
-          <span>{open ? 'Close Chat' : 'Ask Nova'}</span>
+          <span>{open ? 'Close Chat' : 'Ask KSK'}</span>
           {!open && <Sparkles className="h-3.5 w-3.5 text-[#c5ec55]" />}
         </span>
       </button>
