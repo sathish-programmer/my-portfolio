@@ -72,7 +72,7 @@ export const PROFILE = {
   heroLine1: 'I architect scalable',
   heroHighlight: 'FinTech & Web Systems',
   heroSubtitle:
-    'Senior software engineering leader with 7.5+ years of experience designing modular NestJS & Node.js microservices, high-throughput PostgreSQL & Redis backends, AWS infrastructure, and modern React & Angular webstores.',
+    'Senior software engineering leader with 8+ years of experience designing modular NestJS & Node.js microservices, high-throughput PostgreSQL & Redis backends, AWS infrastructure, and modern React & Angular webstores.',
   location: 'Chennai, 600090, India',
   phone: '(+91) 9597042107',
   email: 'sathishkumarksk007@gmail.com',
@@ -113,14 +113,14 @@ export const ORBIT_TECHS: OrbitTech[] = [
 ];
 
 export const HERO_CHECKS = [
-  '7.5+ Years FinTech & Full-Stack',
+  '8+ Years FinTech & Full-Stack',
   'NestJS, Node.js & PostgreSQL',
   'Modern Webstores & React/Angular',
   'AWS, Redis, Docker & Kubernetes',
 ];
 
 export const HERO_METRICS = [
-  { value: '7.5+', label: 'Years Experience', detail: 'FinTech & Enterprise' },
+  { value: '8+', label: 'Years Experience', detail: 'FinTech & Enterprise' },
   { value: '18+', label: 'Public Repos', detail: 'Active on GitHub' },
   { value: '3+', label: 'npm Packages', detail: 'Published Open Source' },
   { value: '6+', label: 'Core Domains', detail: 'Finance, E-Com & Health' },

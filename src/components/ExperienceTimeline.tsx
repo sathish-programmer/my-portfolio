@@ -23,7 +23,7 @@ export function ExperienceTimeline() {
             className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl"
             style={{ color: 'var(--ink)' }}
           >
-            7.5+ Years Across FinTech &amp; Product Teams
+            8+ Years Across FinTech &amp; Product Teams
           </h2>
         </div>
 

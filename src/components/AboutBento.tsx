@@ -50,7 +50,7 @@ export function AboutBento() {
             </div>
 
             <p className="mt-6 text-sm leading-relaxed" style={{ color: 'var(--mute)' }}>
-              7.5+ years engineering enterprise financial platforms, modular Node.js &amp; NestJS
+              8+ years engineering enterprise financial platforms, modular Node.js &amp; NestJS
               microservices, PostgreSQL &amp; Redis persistence layers, AWS cloud infrastructure, and
               modern React &amp; Angular web applications.
             </p>

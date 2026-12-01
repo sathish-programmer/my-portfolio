@@ -31,7 +31,7 @@ const QUICK_PROMPTS = [
 const INITIAL_MESSAGE: ChatMessage = {
   id: 'welcome',
   role: 'assistant',
-  text: `Hi! I'm KSK, your portfolio assistant. Ask me anything about Sathish's 7.5+ years in FinTech, NestJS/Node.js & AWS architecture, SilaiMart webstore, npm packages, or grab his resume.`,
+  text: `Hi! I'm KSK, your portfolio assistant. Ask me anything about Sathish's 8+ years in FinTech, NestJS/Node.js & AWS architecture, SilaiMart webstore, npm packages, or grab his resume.`,
 };
 
 function generateReply(query: string): Omit<ChatMessage, 'id' | 'role'> {
@@ -92,7 +92,7 @@ function generateReply(query: string): Omit<ChatMessage, 'id' | 'role'> {
   ) {
     const summary = SKILL_GROUPS.map((g) => `• ${g.title}: ${g.skills.slice(0, 5).join(', ')}`).join('\n');
     return {
-      text: `Core technical capabilities across 7.5+ years:\n${summary}`,
+      text: `Core technical capabilities across 8+ years:\n${summary}`,
     };
   }
 
@@ -117,7 +117,7 @@ function generateReply(query: string): Omit<ChatMessage, 'id' | 'role'> {
   }
 
   return {
-    text: `Sathish Kumar K is a Senior Chief Manager & Full-Stack Architect (7.5+ yrs) specializing in Node.js, NestJS, PostgreSQL, Redis, AWS, React, Angular, and modern e-commerce webstores. Try asking about his projects, tech stack, experience, or resume!`,
+    text: `Sathish Kumar K is a Senior Chief Manager & Full-Stack Architect (8+ yrs) specializing in Node.js, NestJS, PostgreSQL, Redis, AWS, React, Angular, and modern e-commerce webstores. Try asking about his projects, tech stack, experience, or resume!`,
   };
 }
 
@@ -240,9 +240,8 @@ export function PortfolioChatbot({ onOpenResume }: PortfolioChatbotProps) {
             {messages.map((msg) => (
               <div
                 key={msg.id}
-                className={`flex flex-col ${
-                  msg.role === 'user' ? 'items-end' : 'items-start'
-                }`}
+                className={`flex flex-col ${msg.role === 'user' ? 'items-end' : 'items-start'
+                  }`}
               >
                 <div
                   className="max-w-[85%] whitespace-pre-line rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed"
@@ -250,10 +249,10 @@ export function PortfolioChatbot({ onOpenResume }: PortfolioChatbotProps) {
                     msg.role === 'user'
                       ? { backgroundColor: 'var(--lime)', color: '#0a0a0a', fontWeight: 600 }
                       : {
-                          backgroundColor: 'var(--bg2)',
-                          border: '1px solid var(--line)',
-                          color: 'var(--ink)',
-                        }
+                        backgroundColor: 'var(--bg2)',
+                        border: '1px solid var(--line)',
+                        color: 'var(--ink)',
+                      }
                   }
                 >
                   {msg.text}

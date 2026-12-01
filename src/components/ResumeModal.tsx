@@ -119,7 +119,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
               Professional Summary
             </h5>
             <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--mute)' }}>
-              Senior software engineering professional with 7.5+ years of experience in backend and
+              Senior software engineering professional with 8+ years of experience in backend and
               full-stack development, especially in the finance domain. Proficient in Node.js, NestJS,
               PostgreSQL, AWS, and designing modular microservices. Strong track record in optimizing
               performance, scaling systems, implementing secure API infrastructure, and leading teams.
