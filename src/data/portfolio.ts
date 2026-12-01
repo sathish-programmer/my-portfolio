@@ -67,7 +67,7 @@ export interface OrbitTech {
 
 export const PROFILE = {
   name: 'Sathish Kumar K',
-  initials: 'SK',
+  initials: 'KSK',
   headlineRole: 'Senior Chief Manager · FinTech & Full-Stack Architect',
   heroLine1: 'I architect scalable',
   heroHighlight: 'FinTech & Web Systems',
