@@ -80,6 +80,8 @@ export const PROFILE = {
   github: 'https://github.com/sathish-programmer',
   portfolioUrl: 'https://sathish-programmer.github.io/portfolio/',
   resumeUrl: './Sathish_Kumar_K_Resume.pdf',
+  /** Drop a square photo in /public (e.g. avatar.jpg) and set './avatar.jpg' to use it everywhere. */
+  photoUrl: '',
   missionQuote:
     'To transform complex financial and product ideas into resilient, lightning-fast digital platforms with clean, scalable architecture.',
   education: {
@@ -497,3 +499,234 @@ export const ESTIMATOR_MODULES: EstimatorModule[] = [
     complexity: 12,
   },
 ];
+
+/* ───────────────────────── Tech marquee ───────────────────────── */
+export const TECH_MARQUEE: { name: string; iconClass: string }[] = [
+  { name: 'Node.js', iconClass: 'devicon-nodejs-plain colored' },
+  { name: 'NestJS', iconClass: 'devicon-nestjs-original colored' },
+  { name: 'TypeScript', iconClass: 'devicon-typescript-plain colored' },
+  { name: 'React', iconClass: 'devicon-react-original colored' },
+  { name: 'Angular', iconClass: 'devicon-angularjs-plain colored' },
+  { name: 'PostgreSQL', iconClass: 'devicon-postgresql-plain colored' },
+  { name: 'Redis', iconClass: 'devicon-redis-plain colored' },
+  { name: 'MongoDB', iconClass: 'devicon-mongodb-plain colored' },
+  { name: 'AWS', iconClass: 'devicon-amazonwebservices-plain-wordmark colored' },
+  { name: 'Docker', iconClass: 'devicon-docker-plain colored' },
+  { name: 'Kubernetes', iconClass: 'devicon-kubernetes-plain colored' },
+  { name: 'RabbitMQ', iconClass: 'devicon-rabbitmq-original colored' },
+  { name: 'Python', iconClass: 'devicon-python-plain colored' },
+  { name: 'Django', iconClass: 'devicon-django-plain' },
+  { name: 'Ionic', iconClass: 'devicon-ionic-original colored' },
+  { name: 'Redux', iconClass: 'devicon-redux-original colored' },
+  { name: 'Cypress', iconClass: 'devicon-cypressio-plain' },
+  { name: 'Azure DevOps', iconClass: 'devicon-azuredevops-plain colored' },
+  { name: 'Tailwind', iconClass: 'devicon-tailwindcss-original colored' },
+];
+
+/* ───────────────────────── Reference architecture ───────────────────────── */
+export interface ArchNode {
+  id: string;
+  label: string;
+  sub: string;
+  tier: 'client' | 'edge' | 'service' | 'data' | 'infra';
+  tech: string[];
+  details: string[];
+}
+
+export const ARCH_NODES: ArchNode[] = [
+  {
+    id: 'web',
+    label: 'Web & Mobile Clients',
+    sub: 'React · Angular · Ionic',
+    tier: 'client',
+    tech: ['React.js', 'Angular', 'Ionic', 'Redux', 'RxJS'],
+    details: [
+      'Type-safe SPAs with Redux / RxJS state flows and lazy-loaded feature modules.',
+      'Angular apps packaged to Android via Ionic for field & customer journeys.',
+      'Cypress E2E suites gate every release on critical money-movement flows.',
+    ],
+  },
+  {
+    id: 'gateway',
+    label: 'API Gateway & Auth',
+    sub: 'JWT · RBAC · Cognito',
+    tier: 'edge',
+    tech: ['JWT', 'AWS Cognito', 'Rate limiting', 'Swagger / OpenAPI'],
+    details: [
+      'Stateless JWT sessions with role-based guards enforced at the edge.',
+      'AWS Cognito user pools for MFA-ready identity on mobile apps.',
+      'Versioned, OpenAPI-documented contracts so client teams can ship in parallel.',
+    ],
+  },
+  {
+    id: 'services',
+    label: 'NestJS Microservices',
+    sub: 'Loans · Ledger · Payments · Notify',
+    tier: 'service',
+    tech: ['NestJS', 'Node.js', 'TypeScript', 'DTO validation'],
+    details: [
+      'Modular, domain-bounded services: each owns its schema and its API.',
+      'Dependency-injected providers, DTO validation pipes and global exception filters.',
+      'Idempotency keys on payment & webhook endpoints to make retries safe.',
+    ],
+  },
+  {
+    id: 'queue',
+    label: 'Async Messaging',
+    sub: 'Redis queues · RabbitMQ · SQS',
+    tier: 'service',
+    tech: ['Redis', 'RabbitMQ', 'AWS SQS'],
+    details: [
+      'Long-running work (statements, notifications, reconciliation) moved off the request path.',
+      'Retry with back-off and dead-letter queues for poison messages.',
+      'Consumers scale independently of the API tier.',
+    ],
+  },
+  {
+    id: 'postgres',
+    label: 'PostgreSQL',
+    sub: 'Transactional source of truth',
+    tier: 'data',
+    tech: ['PostgreSQL', 'Indexes', 'Query plans', 'Transactions'],
+    details: [
+      'Normalized ledger schemas with ACID transactions for every balance change.',
+      'Composite & partial indexes driven by EXPLAIN ANALYZE, not guesswork.',
+      'Audit-friendly, append-only transaction history tables.',
+    ],
+  },
+  {
+    id: 'redis',
+    label: 'Redis Cache',
+    sub: 'Cache-aside · sessions · locks',
+    tier: 'data',
+    tech: ['Redis', 'TTL strategy', 'Distributed locks'],
+    details: [
+      'Cache-aside for hot reads (masters, product config) with explicit TTLs.',
+      'Write-path invalidation so cached data never outlives the source of truth.',
+      'Short-lived locks to stop duplicate processing across replicas.',
+    ],
+  },
+  {
+    id: 'cloud',
+    label: 'AWS · Docker · Kubernetes',
+    sub: 'CI/CD · observability · scale',
+    tier: 'infra',
+    tech: ['AWS EC2', 'Docker', 'Kubernetes', 'Azure DevOps', 'Jenkins'],
+    details: [
+      'Containerized services with health checks and rolling deployments.',
+      'Pipeline: lint → unit → build → E2E → deploy, on every merge.',
+      'Right-sized compute and caching to keep cloud spend predictable.',
+    ],
+  },
+];
+
+export interface CodePattern {
+  id: string;
+  title: string;
+  file: string;
+  why: string;
+  code: string;
+}
+
+export const CODE_PATTERNS: CodePattern[] = [
+  {
+    id: 'nest',
+    title: 'Modular NestJS service',
+    file: 'payments/payments.controller.ts',
+    why: 'Thin controllers, validated DTOs and idempotent writes keep financial APIs predictable under retries.',
+    code: `@Controller('payments')
+@UseGuards(JwtAuthGuard, RolesGuard)
+export class PaymentsController {
+  constructor(private readonly payments: PaymentsService) {}
+
+  @Post()
+  @Roles('ops', 'system')
+  create(
+    @Headers('idempotency-key') key: string,
+    @Body() dto: CreatePaymentDto,   // class-validator pipe
+  ) {
+    return this.payments.createOnce(key, dto);
+  }
+}`,
+  },
+  {
+    id: 'cache',
+    title: 'Redis cache-aside',
+    file: 'common/cache.service.ts',
+    why: 'Hot reads come from memory; the database stays the single source of truth.',
+    code: `async getOrSet<T>(key: string, ttl: number,
+  load: () => Promise<T>): Promise<T> {
+  const hit = await this.redis.get(key);
+  if (hit) return JSON.parse(hit) as T;
+
+  const fresh = await load();          // PostgreSQL
+  await this.redis.set(key, JSON.stringify(fresh),
+    'EX', ttl);
+  return fresh;
+}`,
+  },
+  {
+    id: 'sql',
+    title: 'PostgreSQL tuning',
+    file: 'migrations/ledger_indexes.sql',
+    why: 'Indexes are shaped by real query plans — the hot path should never sequential-scan.',
+    code: `-- Hot path: latest entries for one account
+CREATE INDEX CONCURRENTLY idx_ledger_acct_time
+  ON ledger_entries (account_id, created_at DESC);
+
+-- Only pending rows are polled by workers
+CREATE INDEX CONCURRENTLY idx_ledger_pending
+  ON ledger_entries (created_at)
+  WHERE status = 'PENDING';
+
+EXPLAIN ANALYZE SELECT ...;  -- verify, then ship`,
+  },
+  {
+    id: 'queue',
+    title: 'Queue worker with retries',
+    file: 'workers/statement.processor.ts',
+    why: 'Slow work runs async with back-off, so the API answers in milliseconds.',
+    code: `@Processor('statements')
+export class StatementProcessor {
+  @Process({ concurrency: 5 })
+  async handle(job: Job<StatementJob>) {
+    const pdf = await this.render(job.data);
+    await this.storage.put(job.data.key, pdf);
+    await this.notify.send(job.data.customerId);
+  }
+}
+// queue.add(data, { attempts: 5,
+//   backoff: { type: 'exponential', delay: 2000 } })`,
+  },
+];
+
+/* ───────────────────────── Derived: years with each technology ───────────────────────── */
+const MONTHS: Record<string, number> = {
+  Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11,
+};
+
+function parseMonth(token: string, now: Date): number {
+  const t = token.trim();
+  if (/present/i.test(t)) return now.getFullYear() * 12 + now.getMonth();
+  const [mon, year] = t.split(/\s+/);
+  return Number(year) * 12 + (MONTHS[mon] ?? 0);
+}
+
+/** Total years each technology was used in a role, computed from the experience timeline. */
+export function computeTechYears(now = new Date()): { tech: string; years: number; roles: number }[] {
+  const months = new Map<string, number>();
+  const roles = new Map<string, number>();
+  for (const exp of EXPERIENCES) {
+    const [start, end] = exp.period.split(/[–-]/);
+    const span = Math.max(1, parseMonth(end, now) - parseMonth(start, now));
+    for (const tech of exp.stack) {
+      months.set(tech, (months.get(tech) ?? 0) + span);
+      roles.set(tech, (roles.get(tech) ?? 0) + 1);
+    }
+  }
+  return [...months.entries()]
+    .map(([tech, m]) => ({ tech, years: Math.round((m / 12) * 10) / 10, roles: roles.get(tech) ?? 0 }))
+    .sort((a, b) => b.years - a.years);
+}
+
+export const CAREER_START = 'Sep 2018';

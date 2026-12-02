@@ -20,7 +20,7 @@ export function OpenSourceSection() {
       id="open-source"
       className="border-y py-16 sm:py-20"
       style={{
-        backgroundColor: 'var(--bg2)',
+        backgroundColor: 'var(--band)',
         borderColor: 'var(--line)',
       }}
     >

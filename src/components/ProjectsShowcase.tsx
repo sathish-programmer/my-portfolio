@@ -101,7 +101,7 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
           return (
             <article
               key={project.id}
-              className="group flex flex-col justify-between rounded-3xl border p-6 transition-all duration-200 hover:-translate-y-1"
+              className="spot group flex flex-col justify-between rounded-3xl border p-6 transition-all duration-300 hover:-translate-y-1.5"
               style={{
                 backgroundColor: 'var(--card)',
                 borderColor: 'var(--line)',

@@ -34,7 +34,7 @@ export function ContactSection() {
       id="contact"
       className="border-t py-16 sm:py-20"
       style={{
-        backgroundColor: 'var(--bg2)',
+        backgroundColor: 'var(--band)',
         borderColor: 'var(--line)',
       }}
     >

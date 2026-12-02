@@ -7,7 +7,7 @@ export function ServicesSection() {
       id="services"
       className="border-y py-16 sm:py-20"
       style={{
-        backgroundColor: 'var(--bg2)',
+        backgroundColor: 'var(--band)',
         borderColor: 'var(--line)',
       }}
     >
@@ -41,7 +41,7 @@ export function ServicesSection() {
           {SERVICES.map((service) => (
             <div
               key={service.id}
-              className="group flex flex-col justify-between rounded-3xl border p-6 transition-all duration-200 hover:-translate-y-1 sm:p-7"
+              className="spot group flex flex-col justify-between rounded-3xl border p-6 transition-all duration-300 hover:-translate-y-1 sm:p-7"
               style={{
                 backgroundColor: 'var(--card)',
                 borderColor: 'var(--line)',

@@ -31,7 +31,7 @@ export function Footer({ onOpenResume }: FooterProps) {
   };
 
   return (
-    <footer className="relative overflow-hidden border-t border-[#27272a] bg-[#0a0a0a] pt-16 pb-8 text-white sm:pt-20 sm:pb-12">
+    <footer className="relative overflow-hidden border-t border-[#27272a] bg-[#0a0a0a] pt-16 pb-[calc(7rem+env(safe-area-inset-bottom))] text-white sm:pt-20 lg:pb-12">
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid grid-cols-12 gap-8 border-b border-[#27272a] pb-14 sm:gap-10 lg:gap-12">
           {/* Brand Column */}

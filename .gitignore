@@ -4,3 +4,6 @@ dist
 *.log
 .env
 .env.*
+
+# root-owned leftovers (safe to delete with sudo)
+.bak-*
