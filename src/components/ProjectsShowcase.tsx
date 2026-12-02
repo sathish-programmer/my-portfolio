@@ -1,3 +1,4 @@
+import { SectionHeader } from './SectionHeader';
 import {
   Activity,
   ArrowUpRight,
@@ -47,18 +48,7 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
     <section id="projects" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div className="max-w-2xl">
-          <p
-            className="font-mono text-xs font-semibold uppercase tracking-widest"
-            style={{ color: 'var(--limedark)' }}
-          >
-            // FEATURED WORK
-          </p>
-          <h2
-            className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl"
-            style={{ color: 'var(--ink)' }}
-          >
-            Modern Webstores, FinTech &amp; Systems
-          </h2>
+          <SectionHeader index="02" eyebrow="Selected work" title="Platforms shipped to production." muted="E-commerce, FinTech and mobile." />
           <p className="mt-2.5 text-sm sm:text-base" style={{ color: 'var(--mute)' }}>
             Production platforms and real GitHub builds across e-commerce, financial services, and
             cross-platform mobile engineering.
@@ -78,7 +68,7 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
                 className="rounded-full border px-3.5 py-2 text-xs font-semibold transition cursor-pointer"
                 style={
                   selected
-                    ? { backgroundColor: 'var(--lime)', borderColor: 'var(--lime)', color: '#0a0a0a' }
+                    ? { backgroundColor: 'var(--lime)', borderColor: 'var(--lime)', color: 'var(--on-accent)' }
                     : { backgroundColor: 'var(--card)', borderColor: 'var(--line)', color: 'var(--mute)' }
                 }
               >
@@ -119,7 +109,7 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
                   <div className="flex items-center justify-between">
                     <span
                       className="flex h-8 w-8 items-center justify-center rounded-xl"
-                      style={{ backgroundColor: 'var(--lime)', color: '#0a0a0a' }}
+                      style={{ backgroundColor: 'var(--lime)', color: 'var(--on-accent)' }}
                     >
                       <VisualIcon className="h-4 w-4" />
                     </span>
@@ -128,7 +118,7 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
                       {project.featured && (
                         <span
                           className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[10px] font-bold"
-                          style={{ backgroundColor: 'var(--lime)', color: '#0a0a0a' }}
+                          style={{ backgroundColor: 'var(--lime)', color: 'var(--on-accent)' }}
                         >
                           <Sparkles className="h-2.5 w-2.5" />
                           Featured

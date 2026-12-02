@@ -78,7 +78,7 @@ export const PROFILE = {
   email: 'sathishkumarksk007@gmail.com',
   linkedin: 'https://www.linkedin.com/in/sathish-kumar-ksk',
   github: 'https://github.com/sathish-programmer',
-  portfolioUrl: 'https://sathish-programmer.github.io/portfolio/',
+  portfolioUrl: 'https://sathishksk.vercel.app/',
   resumeUrl: './Sathish_Kumar_K_Resume.pdf',
   /** Drop a square photo in /public (e.g. avatar.jpg) and set './avatar.jpg' to use it everywhere. */
   photoUrl: '',

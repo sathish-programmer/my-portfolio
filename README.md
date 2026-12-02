@@ -1,6 +1,6 @@
 # Sathish Kumar K — Modern Portfolio Website
 
-Redesigned portfolio website built with **React 18**, **TypeScript**, **Tailwind CSS v4**, and **Vite**, ready for deployment to GitHub Pages (`https://sathish-programmer.github.io/portfolio/`).
+Redesigned portfolio website built with **React 18**, **TypeScript**, **Tailwind CSS v4**, and **Vite**, ready for deployment to GitHub Pages (live at `https://sathishksk.vercel.app/`).
 
 ## Local Development
 

@@ -844,3 +844,81 @@ html, body {
     display: none !important;
   }
 }
+
+/* ───────────────────────── v4 · professional polish ───────────────────────── */
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.section-eyebrow-index {
+  color: var(--limedark);
+  font-weight: 600;
+}
+
+.section-eyebrow-rule {
+  width: 28px;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.reveal .section-eyebrow-rule {
+  width: 0;
+  transition: width 0.8s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.is-visible .section-eyebrow-rule {
+  width: 28px;
+}
+
+.section-title {
+  font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.25rem);
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* Cards: hairline top highlight + calm lift on hover */
+section [style*="var(--card)"] {
+  box-shadow: var(--shadow-card);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.spot:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 24px 48px -24px rgba(var(--accent-rgb), 0.35);
+}
+
+/* Subtle film grain for depth */
+.ambient::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+@media (prefers-reduced-motion: reduce) {
+  .spot:hover { transform: none; }
+}
+
+.company-mark {
+  color: var(--mute);
+  opacity: 0.75;
+  transition: color 0.25s ease, opacity 0.25s ease;
+}
+.company-mark:hover {
+  color: var(--ink);
+  opacity: 1;
+}

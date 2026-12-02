@@ -53,7 +53,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         <div className="pr-10">
           <span
             className="inline-block rounded-full px-3 py-1 font-mono text-xs font-bold"
-            style={{ backgroundColor: 'var(--lime)', color: '#0a0a0a' }}
+            style={{ backgroundColor: 'var(--lime)', color: 'var(--on-accent)' }}
           >
             {project.category} · {project.year}
           </span>

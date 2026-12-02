@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Sathish Kumar K - Resume</title>
+<meta name="author" content="Sathish Kumar K" />
+<meta name="description" content="Senior Chief Manager - Full-Stack Architect (Node.js, NestJS, PostgreSQL, AWS)" />
+<style>
+  @page { size: A4; margin: 14mm 15mm 13mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #0f172a;
+    --text: #334155;
+    --mute: #64748b;
+    --line: #e2e8f0;
+    --accent: #1d4ed8;
+  }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 9.6pt;
+    line-height: 1.45;
+    color: var(--text);
+    font-variant-ligatures: none;
+    font-feature-settings: 'liga' 0, 'clig' 0;
+    text-rendering: optimizeSpeed;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* Header */
+  header { padding-bottom: 10pt; border-bottom: 2pt solid var(--ink); }
+  h1 { font-size: 23pt; color: var(--ink); font-weight: 700; line-height: 1.1; }
+  .headline { margin-top: 3pt; font-size: 11pt; font-weight: 600; color: var(--accent); }
+  .contact { margin-top: 6pt; display: flex; flex-wrap: wrap; gap: 2pt 12pt; font-size: 8.8pt; color: var(--text); }
+  .contact span + span::before { content: none; }
+
+  /* Sections */
+  section { margin-top: 11pt; }
+  h2 {
+    font-size: 9.4pt; text-transform: uppercase; font-weight: 700;
+    color: var(--ink); padding-bottom: 3pt; border-bottom: 0.75pt solid var(--line); margin-bottom: 6pt;
+  }
+  p.summary { color: var(--text); }
+
+  /* Highlights row */
+  .stats { display: flex; gap: 0; margin-top: 7pt; border: 0.75pt solid var(--line); border-radius: 4pt; }
+  .stat { flex: 1; padding: 5pt 8pt; border-left: 0.75pt solid var(--line); }
+  .stat:first-child { border-left: 0; }
+  .stat b { display: block; font-size: 12.5pt; color: var(--ink); line-height: 1.15; }
+  .stat span { font-size: 7.8pt; color: var(--mute); }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: 30mm 1fr; gap: 2.5pt 10pt; }
+  .skills dt { font-weight: 700; color: var(--ink); }
+  .skills dd { color: var(--text); }
+
+  /* Experience */
+  .job { margin-top: 8pt; break-inside: avoid; }
+  .job:first-of-type { margin-top: 0; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+  .role { font-weight: 700; color: var(--ink); font-size: 10.2pt; }
+  .company { font-weight: 600; color: var(--accent); }
+  .when { font-size: 8.6pt; color: var(--mute); white-space: nowrap; text-align: right; }
+  .sub { font-size: 8.8pt; color: var(--mute); margin-top: 1pt; }
+  ul { margin-top: 3pt; padding-left: 11pt; }
+  li { margin-top: 1.5pt; }
+  li::marker { color: var(--accent); }
+  .tech { margin-top: 3pt; font-size: 8.4pt; color: var(--mute); }
+  .tech b { color: var(--text); font-weight: 600; }
+  .promo { margin-top: 5pt; }
+
+  /* Projects / OSS */
+  .item { margin-top: 5pt; break-inside: avoid; }
+  .item-title { font-weight: 700; color: var(--ink); }
+  .item-title .meta { font-weight: 400; color: var(--mute); font-size: 8.6pt; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16pt; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Sathish Kumar K</h1>
+  <div class="headline">Senior Chief Manager &middot; Full-Stack Architect &middot; FinTech</div>
+  <div class="contact">
+    <span>Chennai, India</span>
+    <span>+91 95970 42107</span>
+    <a href="mailto:sathishkumarksk007@gmail.com">sathishkumarksk007@gmail.com</a>
+    <a href="https://linkedin.com/in/sathish-kumar-ksk">linkedin.com/in/sathish-kumar-ksk</a>
+    <a href="https://github.com/sathish-programmer">github.com/sathish-programmer</a>
+    <a href="https://sathishksk.vercel.app/">sathishksk.vercel.app</a>
+  </div>
+</header>
+
+<section>
+  <h2>Professional Summary</h2>
+  <p class="summary">
+    Software engineering leader with <b>8+ years</b> building and scaling backend and full-stack systems, with deep
+    experience in the <b>financial services</b> domain. Currently leading backend architecture for enterprise-grade
+    financial platforms at Cholamandalam Finance. Specialist in <b>Node.js and NestJS microservices</b>,
+    <b>PostgreSQL</b> performance tuning, <b>Redis</b> caching and queuing, and secure, cost-efficient <b>AWS</b>
+    infrastructure, with hands-on delivery of modern React and Angular web applications. Known for clean,
+    maintainable code, clear communication with stakeholders, and mentoring engineering teams.
+  </p>
+  <div class="stats">
+    <div class="stat"><b>8+ years</b><span>Production engineering</span></div>
+    <div class="stat"><b>6 teams</b><span>FinTech, e-commerce, health</span></div>
+    <div class="stat"><b>3 npm packages</b><span>Published open source</span></div>
+    <div class="stat"><b>18+ repos</b><span>Public on GitHub</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Core Skills</h2>
+  <dl class="skills">
+    <dt>Backend</dt>
+    <dd>Node.js, NestJS, Express.js, TypeScript, JavaScript, Python, Django REST Framework, PHP, REST API design, Swagger / OpenAPI</dd>
+    <dt>Architecture</dt>
+    <dd>Microservices, event-driven &amp; queue-based processing, caching strategies, API security (JWT, RBAC), system design</dd>
+    <dt>Databases</dt>
+    <dd>PostgreSQL (schema design, indexing, query optimisation), MySQL, MongoDB, MSSQL, Redis</dd>
+    <dt>Cloud &amp; DevOps</dt>
+    <dd>AWS (EC2, SQS, Cognito, Amplify), Docker, Kubernetes, RabbitMQ, Jenkins, Azure DevOps, GitHub / GitLab CI/CD</dd>
+    <dt>Frontend</dt>
+    <dd>React.js, Angular, Redux, RxJS, Ionic (hybrid mobile), Tailwind CSS, Material UI, Bootstrap, HTML5 / CSS3</dd>
+    <dt>Quality &amp; Leadership</dt>
+    <dd>Cypress, unit &amp; integration testing, code reviews, mentoring, Agile delivery, stakeholder communication</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Professional Experience</h2>
+
+  <div class="job">
+    <div class="job-head">
+      <div><span class="role">Senior Chief Manager</span> &mdash; <span class="company">Cholamandalam Investment and Finance Company Ltd.</span></div>
+      <div class="when">Aug 2024 &ndash; Present &middot; Chennai</div>
+    </div>
+    <ul>
+      <li>Lead backend development and modular microservice architecture for enterprise-grade financial platforms.</li>
+      <li>Design and build secure, high-throughput APIs with Node.js and NestJS for business-critical finance workflows.</li>
+      <li>Optimise PostgreSQL schemas, indexing strategies and complex transactional queries for performance and data integrity.</li>
+      <li>Implement distributed caching and asynchronous job processing with Redis to keep services fast and resilient.</li>
+      <li>Keep AWS infrastructure and deployments scalable, secure and cost-effective (Docker, Kubernetes).</li>
+      <li>Mentor developers, run code reviews and lead cross-functional technical discussions with business stakeholders.</li>
+    </ul>
+    <div class="tech"><b>Tech:</b> Node.js, NestJS, TypeScript, PostgreSQL, Redis, AWS, Docker, Kubernetes</div>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <div><span class="role">Senior Software Developer</span> &mdash; <span class="company">Finforz Technologies</span></div>
+      <div class="when">Jan 2024 &ndash; Aug 2024 &middot; Chennai</div>
+    </div>
+    <div class="sub">Promoted from Software Developer (Jan 2023 &ndash; Dec 2023)</div>
+    <ul>
+      <li>Delivered full-stack FinTech web platforms with Angular, React.js, Node.js and AWS.</li>
+      <li>Built cross-platform hybrid mobile apps with the Ionic Framework, with AWS Cognito / Amplify authentication.</li>
+      <li>Implemented Redux for predictable state management and automated unit and integration tests with Cypress.</li>
+      <li>As Software Developer: developed Node.js and MongoDB microservices and automated CI/CD release pipelines in Azure DevOps.</li>
+    </ul>
+    <div class="tech"><b>Tech:</b> Angular, React.js, Node.js, MongoDB, AWS, Ionic, Redux, RxJS, Cypress, Azure DevOps</div>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <div><span class="role">Software Engineer</span> &mdash; <span class="company">Imperium Software Technologies</span></div>
+      <div class="when">Nov 2021 &ndash; Dec 2022 &middot; Bengaluru</div>
+    </div>
+    <ul>
+      <li>Built single-page applications with Angular and React.js, working closely with designers on UI/UX quality.</li>
+      <li>Implemented modular REST APIs with Node.js and Express.js across MongoDB, MySQL and MSSQL data stores.</li>
+    </ul>
+    <div class="tech"><b>Tech:</b> Angular, React.js, Node.js, Express.js, MongoDB, MySQL, MSSQL, GitLab</div>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <div><span class="role">Senior Back-End Developer</span> &mdash; <span class="company">Jubilant Services</span></div>
+      <div class="when">Feb 2021 &ndash; Nov 2021 &middot; Chennai</div>
+    </div>
+    <ul>
+      <li>Designed REST APIs with Python and Django REST Framework and owned core backend business logic.</li>
+      <li>Managed and optimised PostgreSQL and MySQL databases for reliable, performant backend services.</li>
+    </ul>
+    <div class="tech"><b>Tech:</b> Python, Django REST Framework, PostgreSQL, MySQL</div>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <div><span class="role">Web Developer</span> &mdash; <span class="company">EPRODIX IT Solutions</span></div>
+      <div class="when">Sep 2018 &ndash; Feb 2021 &middot; Chennai</div>
+    </div>
+    <div class="sub">Promoted from Junior Web Developer (Sep 2018 &ndash; Sep 2020)</div>
+    <ul>
+      <li>Developed full-stack web applications with Angular, Node.js and PHP, integrating MySQL and MongoDB.</li>
+      <li>Built responsive user interfaces with HTML5, CSS3, JavaScript and Angular.</li>
+    </ul>
+    <div class="tech"><b>Tech:</b> Angular, Node.js, PHP, JavaScript, HTML5, CSS3, MySQL, MongoDB</div>
+  </div>
+</section>
+
+<section>
+  <h2>Selected Projects</h2>
+  <div class="item">
+    <div class="item-title">SilaiMart &mdash; E-commerce Webstore Suite <span class="meta">&middot; React, Node.js, Express, PostgreSQL, MongoDB, AWS EC2</span></div>
+    Three-tier e-commerce platform: customer storefront, REST commerce API (auth, catalogue, orders, payments) and a React admin dashboard for inventory and analytics.
+  </div>
+  <div class="item">
+    <div class="item-title">Vasoolbook &mdash; Financial Ledger <span class="meta">&middot; Python, Django REST, PostgreSQL, MySQL</span></div>
+    Collections, vendor payables and customer transaction management with audit-friendly workflows and strict relational integrity.
+  </div>
+  <div class="item">
+    <div class="item-title">FinanceOS &mdash; Financial Operations Workspace <span class="meta">&middot; TypeScript, React, Vite</span></div>
+    TypeScript-first financial operations app with strict type-aware linting and modular UI components.
+  </div>
+</section>
+
+<section class="two">
+  <div>
+    <h2>Open Source (npm)</h2>
+    <div class="item"><span class="item-title">ai-code-explainer</span> &mdash; explains code snippets in plain English via the OpenAI API.</div>
+    <div class="item"><span class="item-title">humanize-bytes-india</span> &mdash; byte formatter with Indian units (lakh / crore).</div>
+    <div class="item"><span class="item-title">who-modified</span> &mdash; CLI for line-level git blame (<span style="white-space:nowrap">npx who-modified</span>).</div>
+  </div>
+  <div>
+    <h2>Education &amp; Training</h2>
+    <div class="item"><span class="item-title">B.E. Computer Science</span><br />SKP Engineering College, Tiruvannamalai &middot; 2014 &ndash; 2018</div>
+    <div class="item"><span class="item-title">Core Java &amp; J2EE</span> &mdash; 4-month certification training</div>
+    <div class="item"><span class="item-title">Oracle Database</span> &mdash; 3-month certification training</div>
+  </div>
+</section>
+
+</body>
+</html>

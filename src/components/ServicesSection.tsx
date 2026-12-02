@@ -1,3 +1,4 @@
+import { SectionHeader } from './SectionHeader';
 import { ArrowUpRight } from 'lucide-react';
 import { SERVICES } from '../data/portfolio';
 
@@ -14,23 +15,12 @@ export function ServicesSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p
-              className="font-mono text-xs font-semibold uppercase tracking-widest"
-              style={{ color: 'var(--limedark)' }}
-            >
-              // WHAT I DO
-            </p>
-            <h2
-              className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl"
-              style={{ color: 'var(--ink)' }}
-            >
-              Engineering Capabilities &amp; Solutions
-            </h2>
+            <SectionHeader index="05" eyebrow="What I do" title="Engineering services" muted="from API platforms to webstores." />
           </div>
           <a
             href="#estimator"
-            className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition hover:opacity-90"
-            style={{ backgroundColor: 'var(--lime)', color: '#0a0a0a' }}
+            className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full px-4 py-2 text-xs font-semibold transition hover:opacity-90 sm:self-auto"
+            style={{ backgroundColor: 'var(--lime)', color: 'var(--on-accent)' }}
           >
             Estimate Project Scope
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -51,7 +41,7 @@ export function ServicesSection() {
                 <div className="flex items-center justify-between">
                   <span
                     className="rounded-lg px-2.5 py-1 font-mono text-xs font-bold"
-                    style={{ backgroundColor: 'var(--lime)', color: '#0a0a0a' }}
+                    style={{ backgroundColor: 'var(--lime)', color: 'var(--on-accent)' }}
                   >
                     {service.num}
                   </span>

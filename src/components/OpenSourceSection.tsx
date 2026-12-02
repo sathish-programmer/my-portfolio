@@ -1,3 +1,4 @@
+import { SectionHeader } from './SectionHeader';
 import { Check, Copy, ExternalLink, Package } from 'lucide-react';
 import { useState } from 'react';
 import { OPEN_SOURCE_PACKAGES } from '../data/portfolio';
@@ -26,18 +27,7 @@ export function OpenSourceSection() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
-          <p
-            className="font-mono text-xs font-semibold uppercase tracking-widest"
-            style={{ color: 'var(--limedark)' }}
-          >
-            // OPEN SOURCE &amp; TOOLKIT
-          </p>
-          <h2
-            className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl"
-            style={{ color: 'var(--ink)' }}
-          >
-            Published npm Packages &amp; CLI Tools
-          </h2>
+          <SectionHeader index="06" eyebrow="Open source" title="Published on npm." muted="Developer tools I maintain." />
           <p className="mt-2.5 text-sm sm:text-base" style={{ color: 'var(--mute)' }}>
             Lightweight developer utilities authored and published on npm and GitHub.
           </p>
@@ -59,7 +49,7 @@ export function OpenSourceSection() {
                   <div className="flex items-center justify-between">
                     <span
                       className="inline-flex h-10 w-10 items-center justify-center rounded-xl"
-                      style={{ backgroundColor: 'var(--lime)', color: '#0a0a0a' }}
+                      style={{ backgroundColor: 'var(--lime)', color: 'var(--on-accent)' }}
                     >
                       <Package className="h-5 w-5" />
                     </span>

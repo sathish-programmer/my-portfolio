@@ -1,3 +1,4 @@
+import { SectionHeader } from './SectionHeader';
 import { Check, Copy, Github, Linkedin, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { FormEvent, useState } from 'react';
 import { PROFILE } from '../data/portfolio';
@@ -24,7 +25,7 @@ export function ContactSection() {
       subject.trim() || `Portfolio Inquiry from ${senderName.trim() || 'Visitor'}`
     );
     const mailBody = encodeURIComponent(
-      `${message.trim()}\n\n— Sent via sathish-programmer.github.io/portfolio`
+      `${message.trim()}\n\n— Sent via sathishksk.vercel.app`
     );
     window.location.href = `mailto:${PROFILE.email}?subject=${mailSubject}&body=${mailBody}`;
   };
@@ -41,24 +42,7 @@ export function ContactSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p
-              className="font-mono text-xs font-semibold uppercase tracking-widest"
-              style={{ color: 'var(--limedark)' }}
-            >
-              // LET&apos;S CONNECT
-            </p>
-            <h2
-              className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl"
-              style={{ color: 'var(--ink)' }}
-            >
-              Let&apos;s build something{' '}
-              <span
-                className="inline-block rounded-lg px-2 py-0.5"
-                style={{ backgroundColor: 'var(--lime)', color: '#0a0a0a' }}
-              >
-                extraordinary.
-              </span>
-            </h2>
+            <SectionHeader index="09" eyebrow="Contact" title={"Let's build something"} muted="reliable together." />
             <p className="mt-3 text-sm leading-relaxed sm:text-base" style={{ color: 'var(--mute)' }}>
               Open to architectural leadership conversations, FinTech consulting, and modern
               full-stack webstore builds.
@@ -72,7 +56,7 @@ export function ContactSection() {
                 <div className="flex items-center gap-3">
                   <div
                     className="flex h-10 w-10 items-center justify-center rounded-xl"
-                    style={{ backgroundColor: 'var(--lime)', color: '#0a0a0a' }}
+                    style={{ backgroundColor: 'var(--lime)', color: 'var(--on-accent)' }}
                   >
                     <Mail className="h-4 w-4" />
                   </div>
@@ -264,7 +248,7 @@ export function ContactSection() {
               <button
                 type="submit"
                 className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-xs font-bold transition hover:opacity-90 sm:w-auto cursor-pointer"
-                style={{ backgroundColor: 'var(--lime)', color: '#0a0a0a' }}
+                style={{ backgroundColor: 'var(--lime)', color: 'var(--on-accent)' }}
               >
                 <Send className="h-4 w-4" />
                 Compose Email

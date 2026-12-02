@@ -1,10 +1,14 @@
 import { ArrowUpRight, Award, CheckCircle2, Download, GraduationCap, MapPin } from 'lucide-react';
 import { PROFILE, TRUST_PILLARS } from '../data/portfolio';
 import { DeveloperAvatar } from './DeveloperAvatar';
+import { SectionHeader } from './SectionHeader';
 
 export function AboutBento() {
   return (
     <section id="about" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+      <div className="mb-12 max-w-2xl">
+        <SectionHeader index="01" eyebrow="About" title="Engineering leader," muted="hands-on with the code." />
+      </div>
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Left: Developer Profile Card */}
         <div
@@ -24,7 +28,7 @@ export function AboutBento() {
               </span>
               <span
                 className="rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold"
-                style={{ backgroundColor: 'var(--lime)', color: '#0a0a0a' }}
+                style={{ backgroundColor: 'var(--lime)', color: 'var(--on-accent)' }}
               >
                 2026 ACTIVE
               </span>
@@ -82,7 +86,7 @@ export function AboutBento() {
                 href={PROFILE.resumeUrl}
                 download="Sathish_Kumar_K_Resume.pdf"
                 className="inline-flex items-center justify-center gap-1.5 rounded-full py-2.5 text-xs font-bold transition hover:brightness-95"
-                style={{ backgroundColor: 'var(--lime)', color: '#0a0a0a' }}
+                style={{ backgroundColor: 'var(--lime)', color: 'var(--on-accent)' }}
               >
                 <Download className="h-3.5 w-3.5" />
                 Resume PDF
@@ -109,7 +113,7 @@ export function AboutBento() {
               </span>
               <span
                 className="rounded-lg px-2 py-0.5 font-mono text-xs font-bold"
-                style={{ backgroundColor: 'var(--lime)', color: '#0a0a0a' }}
+                style={{ backgroundColor: 'var(--lime)', color: 'var(--on-accent)' }}
               >
                 &lt;/&gt;
               </span>

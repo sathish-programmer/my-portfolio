@@ -1,3 +1,4 @@
+import { SectionHeader } from './SectionHeader';
 import { Briefcase, MapPin } from 'lucide-react';
 import { EXPERIENCES } from '../data/portfolio';
 
@@ -13,18 +14,7 @@ export function ExperienceTimeline() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
-          <p
-            className="font-mono text-xs font-semibold uppercase tracking-widest"
-            style={{ color: 'var(--limedark)' }}
-          >
-            // CAREER &amp; MILESTONES
-          </p>
-          <h2
-            className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl"
-            style={{ color: 'var(--ink)' }}
-          >
-            8+ Years Across FinTech &amp; Product Teams
-          </h2>
+          <SectionHeader index="07" eyebrow="Career" title="8+ years across FinTech" muted="and product teams." />
         </div>
 
         <div
@@ -42,7 +32,7 @@ export function ExperienceTimeline() {
                 className="absolute top-6 left-2.5 flex h-5 w-5 items-center justify-center rounded-full border md:left-3.5"
                 style={
                   exp.current
-                    ? { backgroundColor: 'var(--lime)', borderColor: 'var(--limedark)', color: '#0a0a0a' }
+                    ? { backgroundColor: 'var(--lime)', borderColor: 'var(--limedark)', color: 'var(--on-accent)' }
                     : { backgroundColor: 'var(--card)', borderColor: 'var(--line)', color: 'var(--mute)' }
                 }
               >
@@ -65,7 +55,7 @@ export function ExperienceTimeline() {
                       {exp.current && (
                         <span
                           className="rounded-full px-2.5 py-0.5 font-mono text-[11px] font-bold"
-                          style={{ backgroundColor: 'var(--lime)', color: '#0a0a0a' }}
+                          style={{ backgroundColor: 'var(--lime)', color: 'var(--on-accent)' }}
                         >
                           Current
                         </span>

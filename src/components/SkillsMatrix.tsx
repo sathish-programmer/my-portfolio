@@ -1,3 +1,4 @@
+import { SectionHeader } from './SectionHeader';
 import { Cloud, Database, Layout, Server, ShieldCheck } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CAREER_START, SKILL_GROUPS, SkillGroup, computeTechYears, formatYears } from '../data/portfolio';
@@ -38,10 +39,7 @@ export function SkillsMatrix() {
   return (
     <section id="skills" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
       <div className="max-w-2xl">
-        <p className="eyebrow">Tech depth</p>
-        <h2 className="mt-3 font-display text-3xl font-semibold sm:text-5xl" style={{ color: 'var(--ink)' }}>
-          {Math.floor(careerYears)}+ years of <span className="text-gradient">production engineering</span>
-        </h2>
+        <SectionHeader index="04" eyebrow="Tech depth" title={`${Math.floor(careerYears)}+ years in production.`} muted="The stack clients rely on." />
         <p className="mt-4 text-sm sm:text-base" style={{ color: 'var(--mute)' }}>
           Shipping production software since {CAREER_YEAR} across FinTech, e-commerce and healthcare —
           here is how long each core technology has been part of my day-to-day work.

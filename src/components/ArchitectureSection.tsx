@@ -1,3 +1,4 @@
+import { SectionHeader } from './SectionHeader';
 import { Boxes, Cloud, Database, Layers, MonitorSmartphone, ShieldCheck, Workflow } from 'lucide-react';
 import { useState } from 'react';
 import { ARCH_NODES, ArchNode, CODE_PATTERNS } from '../data/portfolio';
@@ -41,10 +42,7 @@ export function ArchitectureSection() {
   return (
     <section id="architecture" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
       <div className="max-w-2xl">
-        <p className="eyebrow">How I build</p>
-        <h2 className="mt-3 font-display text-3xl font-semibold sm:text-5xl" style={{ color: 'var(--ink)' }}>
-          A reference architecture for <span className="text-gradient">money-moving systems</span>
-        </h2>
+        <SectionHeader index="03" eyebrow="How I build" title="A reference architecture" muted="for money-moving systems." />
         <p className="mt-4 text-sm sm:text-base" style={{ color: 'var(--mute)' }}>
           The building blocks I reach for on enterprise FinTech platforms. Click any layer to see the
           decisions behind it.

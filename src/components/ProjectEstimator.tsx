@@ -1,3 +1,4 @@
+import { SectionHeader } from './SectionHeader';
 import { ArrowUpRight, Calculator, Check, RotateCcw } from 'lucide-react';
 import { useState } from 'react';
 import { ESTIMATOR_MODULES, PROFILE } from '../data/portfolio';
@@ -37,18 +38,7 @@ export function ProjectEstimator() {
   return (
     <section id="estimator" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
       <div className="max-w-2xl">
-        <p
-          className="font-mono text-xs font-semibold uppercase tracking-widest"
-          style={{ color: 'var(--limedark)' }}
-        >
-          // INSTANT CALCULATOR
-        </p>
-        <h2
-          className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl"
-          style={{ color: 'var(--ink)' }}
-        >
-          Interactive Project Scope Calculator
-        </h2>
+        <SectionHeader index="08" eyebrow="Estimate" title="Scope your project." muted="Pick modules, get a timeline." />
         <p className="mt-2.5 text-sm sm:text-base" style={{ color: 'var(--mute)' }}>
           Tailor your webstore, FinTech API, or enterprise build to preview turnaround timeline and
           architecture scope.
@@ -79,7 +69,7 @@ export function ProjectEstimator() {
                     className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border"
                     style={
                       active
-                        ? { backgroundColor: 'var(--lime)', borderColor: 'var(--limedark)', color: '#0a0a0a' }
+                        ? { backgroundColor: 'var(--lime)', borderColor: 'var(--limedark)', color: 'var(--on-accent)' }
                         : { borderColor: 'var(--line)' }
                     }
                   >
@@ -128,7 +118,7 @@ export function ProjectEstimator() {
             <div className="mt-6">
               <span
                 className="inline-block rounded-full px-3 py-1 font-mono text-xs font-bold"
-                style={{ backgroundColor: 'var(--lime)', color: '#0a0a0a' }}
+                style={{ backgroundColor: 'var(--lime)', color: 'var(--on-accent)' }}
               >
                 {scopeLabel}
               </span>

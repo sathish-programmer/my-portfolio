@@ -44,7 +44,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
           <div className="flex items-center gap-2.5">
             <span
               className="flex h-8 w-8 items-center justify-center rounded-xl"
-              style={{ backgroundColor: 'var(--lime)', color: '#0a0a0a' }}
+              style={{ backgroundColor: 'var(--lime)', color: 'var(--on-accent)' }}
             >
               <FileText className="h-4 w-4" />
             </span>
@@ -82,7 +82,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
               href={PROFILE.resumeUrl}
               download="Sathish_Kumar_K_Resume.pdf"
               className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition hover:brightness-95"
-              style={{ backgroundColor: 'var(--lime)', color: '#0a0a0a' }}
+              style={{ backgroundColor: 'var(--lime)', color: 'var(--on-accent)' }}
             >
               <Download className="h-3.5 w-3.5" />
               Download PDF

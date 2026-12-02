@@ -6,7 +6,9 @@ interface HeroProps {
   onOpenResume: () => void;
 }
 
-const ROLES = ['FinTech platforms', 'microservices', 'scalable APIs', 'modern webstores', 'cloud systems'];
+const ROLES = ['FinTech platforms', 'microservices', 'payment APIs', 'modern webstores', 'cloud systems'];
+
+const COMPANIES = ['Cholamandalam Finance', 'Finforz Technologies', 'Imperium Software', 'Jubilant Services', 'Eprodix IT Solutions'];
 
 /* ───────────────────────── Word rotator (no layout jump) ───────────────────────── */
 function WordRotator({ words }: { words: string[] }) {
@@ -16,7 +18,7 @@ function WordRotator({ words }: { words: string[] }) {
     return () => window.clearInterval(id);
   }, [words.length]);
   return (
-    <span className="word-rotator text-gradient-anim block">
+    <span className="word-rotator block" style={{ color: "var(--limedark)" }}>
       <span key={i} className="word-rotator-item">
         {words[i]}
       </span>
@@ -300,6 +302,21 @@ export function Hero({ onOpenResume }: HeroProps) {
               </p>
             </div>
           ))}
+        </div>
+
+        {/* Companies */}
+        <div className="hero-in mt-10 flex flex-col items-center gap-4 lg:flex-row lg:gap-8" style={{ animationDelay: '0.64s' }}>
+          <p className="shrink-0 font-mono text-[11px] tracking-[0.12em] uppercase" style={{ color: 'var(--mute)' }}>
+            Built at
+          </p>
+          <span aria-hidden="true" className="hidden h-px flex-1 lg:block" style={{ backgroundColor: 'var(--line)', maxWidth: 48 }} />
+          <ul className="flex flex-wrap items-center justify-center gap-x-7 gap-y-3 lg:justify-start">
+            {COMPANIES.map((c) => (
+              <li key={c} className="company-mark font-display text-[15px] font-semibold tracking-tight sm:text-base">
+                {c}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
