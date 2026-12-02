@@ -39,7 +39,7 @@ export function Footer({ onOpenResume }: FooterProps) {
             <a href="#hero" className="group inline-flex items-center gap-3">
               <DeveloperAvatar size="sm" />
               <span className="font-display text-xl font-bold text-white">
-                Sathish <span className="text-[#c5ec55]">Kumar K</span>
+                Sathish <span className="text-[#60a5fa]">Kumar K</span>
               </span>
             </a>
 
@@ -54,7 +54,7 @@ export function Footer({ onOpenResume }: FooterProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#27272a] bg-[#141417] text-white/75 transition hover:border-[#c5ec55] hover:bg-[#c5ec55] hover:text-[#0a0a0a]"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#27272a] bg-[#141417] text-white/75 transition hover:border-[#60a5fa] hover:bg-[#60a5fa] hover:text-[#0a0a0a]"
               >
                 <Github className="h-4 w-4" />
               </a>
@@ -63,21 +63,21 @@ export function Footer({ onOpenResume }: FooterProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#27272a] bg-[#141417] text-white/75 transition hover:border-[#c5ec55] hover:bg-[#c5ec55] hover:text-[#0a0a0a]"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#27272a] bg-[#141417] text-white/75 transition hover:border-[#60a5fa] hover:bg-[#60a5fa] hover:text-[#0a0a0a]"
               >
                 <Linkedin className="h-4 w-4" />
               </a>
               <a
                 href={`mailto:${PROFILE.email}`}
                 aria-label="Email"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#27272a] bg-[#141417] text-white/75 transition hover:border-[#c5ec55] hover:bg-[#c5ec55] hover:text-[#0a0a0a]"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#27272a] bg-[#141417] text-white/75 transition hover:border-[#60a5fa] hover:bg-[#60a5fa] hover:text-[#0a0a0a]"
               >
                 <Mail className="h-4 w-4" />
               </a>
               <a
                 href="tel:+919597042107"
                 aria-label="Phone"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#27272a] bg-[#141417] text-white/75 transition hover:border-[#c5ec55] hover:bg-[#c5ec55] hover:text-[#0a0a0a]"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#27272a] bg-[#141417] text-white/75 transition hover:border-[#60a5fa] hover:bg-[#60a5fa] hover:text-[#0a0a0a]"
               >
                 <Phone className="h-4 w-4" />
               </a>
@@ -91,7 +91,7 @@ export function Footer({ onOpenResume }: FooterProps) {
               <ul className="space-y-2.5 text-xs text-white/70">
                 {NAV_ITEMS.map((item) => (
                   <li key={item.href}>
-                    <a href={item.href} className="block transition-colors hover:text-[#c5ec55]">
+                    <a href={item.href} className="block transition-colors hover:text-[#60a5fa]">
                       {item.label}
                     </a>
                   </li>
@@ -100,10 +100,10 @@ export function Footer({ onOpenResume }: FooterProps) {
                   <button
                     type="button"
                     onClick={onOpenResume}
-                    className="inline-flex items-center gap-1.5 transition-colors hover:text-[#c5ec55] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 transition-colors hover:text-[#60a5fa] cursor-pointer"
                   >
                     <span>Resume</span>
-                    <span className="rounded bg-[#c5ec55] px-1.5 py-0.5 font-mono text-[9px] font-bold leading-none text-[#0a0a0a]">
+                    <span className="rounded bg-[#60a5fa] px-1.5 py-0.5 font-mono text-[9px] font-bold leading-none text-[#0a0a0a]">
                       PDF
                     </span>
                   </button>
@@ -133,7 +133,7 @@ export function Footer({ onOpenResume }: FooterProps) {
             <div className="pt-1">
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="font-mono text-xs text-[#c5ec55] hover:underline"
+                className="font-mono text-xs text-[#60a5fa] hover:underline"
               >
                 {PROFILE.email}
               </a>
@@ -142,7 +142,7 @@ export function Footer({ onOpenResume }: FooterProps) {
               <a
                 href={PROFILE.resumeUrl}
                 download="Sathish_Kumar_K_Resume.pdf"
-                className="inline-flex items-center gap-2 rounded-full bg-[#c5ec55] px-4 py-2 text-xs font-bold text-[#0a0a0a] transition hover:bg-[#b2e035]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#60a5fa] px-4 py-2 text-xs font-bold text-[#0a0a0a] transition hover:bg-[#93c5fd]"
               >
                 <Download className="h-3.5 w-3.5" />
                 Download Resume
@@ -169,7 +169,7 @@ export function Footer({ onOpenResume }: FooterProps) {
           <button
             type="button"
             onClick={scrollToTop}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#27272a] bg-[#141417] px-3.5 py-1.5 font-mono text-[11px] text-white/75 transition hover:border-[#c5ec55] hover:text-[#c5ec55] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#27272a] bg-[#141417] px-3.5 py-1.5 font-mono text-[11px] text-white/75 transition hover:border-[#60a5fa] hover:text-[#60a5fa] cursor-pointer"
           >
             Back to top
             <ArrowUp className="h-3 w-3" />

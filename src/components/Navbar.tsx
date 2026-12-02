@@ -117,7 +117,7 @@ export function Navbar({ theme, onToggleTheme, onOpenResume }: NavbarProps) {
                   key={item.href}
                   href={item.href}
                   className="rounded-full px-3 py-1.5 text-xs font-medium transition-colors"
-                  style={isActive ? { backgroundColor: 'var(--lime)', color: '#0b0d10', fontWeight: 700 } : { color: 'var(--mute)' }}
+                  style={isActive ? { backgroundColor: 'var(--lime)', color: 'var(--on-accent)', fontWeight: 700 } : { color: 'var(--mute)' }}
                 >
                   {item.label}
                 </a>
@@ -152,7 +152,7 @@ export function Navbar({ theme, onToggleTheme, onOpenResume }: NavbarProps) {
             <a
               href="#contact"
               className="hidden items-center gap-1 rounded-full px-3.5 py-2 text-xs font-semibold transition hover:brightness-95 sm:inline-flex"
-              style={{ backgroundColor: 'var(--lime)', color: '#0b0d10' }}
+              style={{ backgroundColor: 'var(--lime)', color: 'var(--on-accent)' }}
             >
               Let&apos;s Connect
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -252,7 +252,7 @@ export function Navbar({ theme, onToggleTheme, onOpenResume }: NavbarProps) {
                   href="#contact"
                   onClick={() => setMobileOpen(false)}
                   className="flex items-center justify-center gap-2 rounded-2xl py-3 text-sm font-semibold"
-                  style={{ backgroundColor: 'var(--lime)', color: '#0b0d10' }}
+                  style={{ backgroundColor: 'var(--lime)', color: 'var(--on-accent)' }}
                 >
                   Let&apos;s talk <ArrowUpRight className="h-4 w-4" />
                 </a>
@@ -298,7 +298,7 @@ export function Navbar({ theme, onToggleTheme, onOpenResume }: NavbarProps) {
                 href={href}
                 aria-current={isActive ? 'page' : undefined}
                 className="relative flex flex-1 flex-col items-center gap-0.5 rounded-2xl py-2 transition-colors"
-                style={{ color: isActive ? '#0b0d10' : 'var(--mute)' }}
+                style={{ color: isActive ? 'var(--on-accent)' : 'var(--mute)' }}
               >
                 {isActive && <span className="dock-pill absolute inset-0 rounded-2xl" style={{ backgroundColor: 'var(--lime)' }} />}
                 <Icon className="relative h-[18px] w-[18px]" strokeWidth={isActive ? 2.4 : 2} />

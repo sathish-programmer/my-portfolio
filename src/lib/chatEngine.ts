@@ -6,6 +6,7 @@ import {
   SERVICES,
   SKILL_GROUPS,
   computeTechYears,
+  formatYears,
   type ExperienceItem,
   type ProjectItem,
 } from '../data/portfolio';
@@ -154,7 +155,7 @@ function techDetail(tech: string, wantsProjects: boolean): BotReply {
 
   const lines: string[] = [];
   if (years) {
-    lines.push(`Sathish has about **${years.years} years** of hands-on ${tech} across ${years.roles} role${years.roles > 1 ? 's' : ''}.`);
+    lines.push(`Sathish has **${formatYears(years.years)}** of hands-on ${tech} (in production since ${years.since}${years.roles ? `, across ${years.roles} role${years.roles > 1 ? 's' : ''}` : ''}).`);
   } else {
     const group = SKILL_GROUPS.find((g) => g.skills.some((s) => s.toLowerCase().includes(tech.toLowerCase())));
     lines.push(
@@ -276,7 +277,7 @@ const INTENTS: Intent[] = [
       const top = computeTechYears()
         .filter((t) => !['HTML5', 'CSS3', 'REST APIs'].includes(t.tech))
         .slice(0, 6)
-        .map((t) => `${t.tech} (${t.years}y)`)
+        .map((t) => `${t.tech} (${formatYears(t.years)})`)
         .join(', ');
       return {
         text: `Most-used in production: ${top}.\n\n${SKILL_GROUPS.map((g) => `• **${g.title}:** ${g.skills.slice(0, 6).join(', ')}`).join('\n')}`,

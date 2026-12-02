@@ -5,9 +5,9 @@ import { ARCH_NODES, ArchNode, CODE_PATTERNS } from '../data/portfolio';
 const TIER_META: Record<ArchNode['tier'], { label: string; color: string }> = {
   client: { label: 'Client', color: '#22d3ee' },
   edge: { label: 'Edge', color: '#a78bfa' },
-  service: { label: 'Services', color: '#c5ec55' },
+  service: { label: 'Services', color: '#3b82f6' },
   data: { label: 'Data', color: '#fb923c' },
-  infra: { label: 'Platform', color: '#60a5fa' },
+  infra: { label: 'Platform', color: '#94a3b8' },
 };
 
 const NODE_ICON: Record<string, typeof Boxes> = {
@@ -206,7 +206,7 @@ export function ArchitectureSection() {
               <span className="h-3 w-3 rounded-full bg-[#28c840]" />
             </div>
             <span className="font-mono text-[11px] text-white/45">{pattern.file}</span>
-            <span className="font-mono text-[10px] text-[#c5ec55]">illustrative</span>
+            <span className="font-mono text-[10px] text-[#93c5fd]">illustrative</span>
           </div>
           <pre className="min-h-[300px] overflow-x-auto px-5 py-5">
             <code>

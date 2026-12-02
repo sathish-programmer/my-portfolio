@@ -161,7 +161,7 @@ export function PortfolioChatbot({ onOpenResume }: PortfolioChatbotProps) {
                     }`}
                     style={
                       msg.role === 'user'
-                        ? { backgroundColor: 'var(--lime)', color: '#0b0d10', fontWeight: 500 }
+                        ? { backgroundColor: 'var(--lime)', color: 'var(--on-accent)', fontWeight: 500 }
                         : { backgroundColor: 'var(--card-solid)', borderColor: 'var(--line)', color: 'var(--mute)' }
                     }
                   >
@@ -174,7 +174,7 @@ export function PortfolioChatbot({ onOpenResume }: PortfolioChatbotProps) {
                         href={PROFILE.resumeUrl}
                         download="Sathish_Kumar_K_Resume.pdf"
                         className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-semibold"
-                        style={{ backgroundColor: 'var(--lime)', color: '#0b0d10' }}
+                        style={{ backgroundColor: 'var(--lime)', color: 'var(--on-accent)' }}
                       >
                         <Download className="h-3 w-3" /> Download PDF
                       </a>
@@ -255,7 +255,7 @@ export function PortfolioChatbot({ onOpenResume }: PortfolioChatbotProps) {
               aria-label="Send message"
               disabled={!input.trim() || isTyping}
               className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-40"
-              style={{ backgroundColor: 'var(--lime)', color: '#0b0d10' }}
+              style={{ backgroundColor: 'var(--lime)', color: 'var(--on-accent)' }}
             >
               <Send className="h-4 w-4" />
             </button>
@@ -272,18 +272,18 @@ export function PortfolioChatbot({ onOpenResume }: PortfolioChatbotProps) {
         style={{ backgroundColor: 'var(--dk)', borderColor: 'var(--line)', color: 'var(--bg)' }}
       >
         {open ? (
-          <span className="flex h-8 w-8 items-center justify-center rounded-full" style={{ backgroundColor: 'var(--lime)', color: '#0b0d10' }}>
+          <span className="flex h-8 w-8 items-center justify-center rounded-full" style={{ backgroundColor: 'var(--lime)', color: 'var(--on-accent)' }}>
             <X className="h-4 w-4" />
           </span>
         ) : (
           <span className="relative">
             <DeveloperAvatar size="xs" />
-            <MessageSquare className="absolute -right-1 -bottom-1 h-4 w-4 rounded-full p-0.5" style={{ backgroundColor: 'var(--lime)', color: '#0b0d10' }} />
+            <MessageSquare className="absolute -right-1 -bottom-1 h-4 w-4 rounded-full p-0.5" style={{ backgroundColor: 'var(--lime)', color: 'var(--on-accent)' }} />
           </span>
         )}
         <span className="hidden items-center gap-1.5 text-xs font-semibold sm:flex">
           {open ? 'Close' : 'Ask KSK'}
-          {!open && <Sparkles className="h-3.5 w-3.5 text-[#c5ec55]" />}
+          {!open && <Sparkles className="h-3.5 w-3.5 text-[#60a5fa]" />}
         </span>
       </button>
     </div>

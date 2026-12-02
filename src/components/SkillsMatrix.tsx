@@ -1,6 +1,6 @@
 import { Cloud, Database, Layout, Server, ShieldCheck } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { SKILL_GROUPS, SkillGroup, computeTechYears } from '../data/portfolio';
+import { CAREER_START, SKILL_GROUPS, SkillGroup, computeTechYears, formatYears } from '../data/portfolio';
 
 const ICON_MAP: Record<SkillGroup['iconName'], typeof Server> = {
   server: Server,
@@ -10,12 +10,15 @@ const ICON_MAP: Record<SkillGroup['iconName'], typeof Server> = {
   shield: ShieldCheck,
 };
 
-const TOP_N = 12;
-const EXCLUDE = new Set(["HTML5", "CSS3", "REST APIs"]);
+/** Core technologies shown in the chart (sorted by years automatically). */
+const FEATURED = ['Node.js', 'TypeScript', 'Angular', 'React.js', 'NestJS', 'Express.js', 'PostgreSQL', 'MongoDB', 'MySQL', 'Redis', 'AWS', 'Docker', 'Python'];
+const EXCLUDE = new Set(['HTML5', 'CSS3', 'REST APIs', 'Material UI', 'RxJS', 'Redux', 'GitLab', 'MSSQL']);
+const CAREER_YEAR = Number(CAREER_START.split(' ')[1]);
 
 export function SkillsMatrix() {
-  const techYears = useMemo(() => computeTechYears().filter((t) => !EXCLUDE.has(t.tech)).slice(0, TOP_N), []);
-  const max = techYears[0]?.years ?? 1;
+  const techYears = useMemo(() => computeTechYears().filter((t) => FEATURED.includes(t.tech) && !EXCLUDE.has(t.tech)), []);
+  const careerYears = (new Date().getFullYear() * 12 + new Date().getMonth() - (CAREER_YEAR * 12 + 8)) / 12;
+  const max = Math.max(careerYears, techYears[0]?.years ?? 1);
   const [visible, setVisible] = useState(false);
   const chartRef = useRef<HTMLDivElement>(null);
 
@@ -37,11 +40,11 @@ export function SkillsMatrix() {
       <div className="max-w-2xl">
         <p className="eyebrow">Tech depth</p>
         <h2 className="mt-3 font-display text-3xl font-semibold sm:text-5xl" style={{ color: 'var(--ink)' }}>
-          Years in production, <span className="text-gradient">not buzzwords</span>
+          {Math.floor(careerYears)}+ years of <span className="text-gradient">production engineering</span>
         </h2>
         <p className="mt-4 text-sm sm:text-base" style={{ color: 'var(--mute)' }}>
-          Computed straight from my career timeline: how long each technology has been part of a
-          role I shipped real software in.
+          Shipping production software since {CAREER_YEAR} across FinTech, e-commerce and healthcare —
+          here is how long each core technology has been part of my day-to-day work.
         </p>
       </div>
 
@@ -54,16 +57,16 @@ export function SkillsMatrix() {
         >
           <div className="flex items-baseline justify-between">
             <h3 className="font-display text-lg font-semibold" style={{ color: 'var(--ink)' }}>
-              Hands-on years by technology
+              Experience by technology
             </h3>
             <span className="font-mono text-[11px]" style={{ color: 'var(--mute)' }}>
-              top {TOP_N}
+              years in production
             </span>
           </div>
 
           <ul className="mt-6 space-y-3">
             {techYears.map((t, i) => (
-              <li key={t.tech} className="grid grid-cols-[7.5rem_1fr_3.25rem] items-center gap-3 sm:grid-cols-[9rem_1fr_3.5rem]">
+              <li key={t.tech} className="grid grid-cols-[6.5rem_1fr_auto] items-center gap-3 sm:grid-cols-[8.5rem_1fr_7.5rem]">
                 <span className="truncate text-sm font-medium" style={{ color: 'var(--ink)' }} title={t.tech}>
                   {t.tech}
                 </span>
@@ -72,19 +75,24 @@ export function SkillsMatrix() {
                     className="absolute inset-y-0 left-0 rounded-full"
                     style={{
                       width: visible ? `${(t.years / max) * 100}%` : '0%',
-                      background: 'linear-gradient(90deg, var(--lime), var(--cyan))',
+                      background: 'linear-gradient(90deg, var(--lime), var(--limedark))',
                       transition: `width 1s cubic-bezier(0.2,0.7,0.2,1) ${i * 60}ms`,
                     }}
                   />
                 </span>
-                <span className="text-right font-mono text-xs tabular-nums" style={{ color: 'var(--mute)' }}>
-                  {t.years.toFixed(1)}y
+                <span className="text-right tabular-nums">
+                  <span className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>
+                    {formatYears(t.years)}
+                  </span>
+                  <span className="ml-1.5 hidden font-mono text-[11px] sm:inline" style={{ color: 'var(--mute)' }}>
+                    since {t.since}
+                  </span>
                 </span>
               </li>
             ))}
           </ul>
           <p className="mt-6 font-mono text-[11px]" style={{ color: 'var(--mute)' }}>
-            Overlapping roles counted once per role · source: experience timeline below
+            Measured from first production use · details in the experience timeline below
           </p>
         </div>
 
@@ -101,7 +109,7 @@ export function SkillsMatrix() {
                 <div className="flex items-center gap-3">
                   <span
                     className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
-                    style={{ backgroundColor: 'var(--lime)', color: '#0b0d10' }}
+                    style={{ backgroundColor: 'var(--lime)', color: 'var(--on-accent)' }}
                   >
                     <Icon className="h-[18px] w-[18px]" />
                   </span>

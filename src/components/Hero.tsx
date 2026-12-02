@@ -129,7 +129,7 @@ function CodeWindow() {
                 <span className="text-white/25">·</span>
                 <span className="text-[#28c840]">✓</span> 0 type errors
               </span>
-              <span className="text-[#c5ec55]">main ●</span>
+              <span className="text-[#60a5fa]">main ●</span>
             </div>
           </div>
         </div>
@@ -263,7 +263,7 @@ export function Hero({ onOpenResume }: HeroProps) {
               className="float-badge absolute -bottom-10 -left-4 hidden items-center gap-2.5 rounded-2xl border px-3.5 py-2.5 shadow-xl backdrop-blur-xl sm:flex"
               style={{ backgroundColor: 'var(--glass-bg)', borderColor: 'var(--line-strong)' }}
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg" style={{ backgroundColor: 'var(--lime)', color: '#0b0d10' }}>
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg" style={{ backgroundColor: 'var(--lime)', color: 'var(--on-accent)' }}>
                 <Package className="h-4 w-4" />
               </span>
               <div className="leading-tight">

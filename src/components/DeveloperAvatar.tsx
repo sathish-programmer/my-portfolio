@@ -51,7 +51,7 @@ export function DeveloperAvatar({ size = 'lg' }: DeveloperAvatarProps) {
               className="absolute inset-0"
               style={{
                 background:
-                  'radial-gradient(80% 80% at 30% 20%, rgba(197,236,85,0.28), transparent 60%), radial-gradient(70% 70% at 90% 100%, rgba(34,211,238,0.22), transparent 60%)',
+                  'radial-gradient(80% 80% at 30% 20%, rgba(59,130,246,0.30), transparent 60%), radial-gradient(70% 70% at 90% 100%, rgba(34,211,238,0.22), transparent 60%)',
               }}
             />
             {size === 'lg' && (
@@ -68,7 +68,7 @@ export function DeveloperAvatar({ size = 'lg' }: DeveloperAvatarProps) {
             <span
               className={`relative font-display font-bold tracking-tight ${s.text}`}
               style={{
-                background: 'linear-gradient(135deg, #ffffff 10%, #c5ec55 55%, #22d3ee 100%)',
+                background: 'linear-gradient(135deg, #ffffff 10%, #93c5fd 60%, #60a5fa 100%)',
                 WebkitBackgroundClip: 'text',
                 backgroundClip: 'text',
                 color: 'transparent',

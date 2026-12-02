@@ -712,21 +712,77 @@ function parseMonth(token: string, now: Date): number {
   return Number(year) * 12 + (MONTHS[mon] ?? 0);
 }
 
-/** Total years each technology was used in a role, computed from the experience timeline. */
-export function computeTechYears(now = new Date()): { tech: string; years: number; roles: number }[] {
-  const months = new Map<string, number>();
+/**
+ * Technologies implied by another one in the same role (Angular is written in TypeScript,
+ * every Node/React/Angular role is also JavaScript).
+ */
+const IMPLIED_TECH: Record<string, string[]> = {
+  Angular: ['TypeScript', 'JavaScript'],
+  'React.js': ['JavaScript'],
+  'Node.js': ['JavaScript'],
+  NestJS: ['TypeScript', 'Node.js'],
+  'Express.js': ['Node.js'],
+};
+
+/**
+ * Manual corrections, in years. Anything listed here wins over the value computed from the
+ * timeline — use it when you used a technology before/outside the roles listed above.
+ * Example: { NestJS: 5, Docker: 4 }
+ */
+export const TECH_YEARS_OVERRIDE: Record<string, number> = {
+  'Node.js': 7.4,
+  Angular: 7.3,
+  TypeScript: 7.2,
+  'Express.js': 7.2,
+  MongoDB: 7.3,
+  MySQL: 7.1,
+  PostgreSQL: 7.1,
+  NestJS: 7.1,
+  'React.js': 7.1,
+  Redis: 6,
+  AWS: 5,
+  Python: 5,
+  Docker: 4,
+};
+/** Month the override values above were true; they keep growing automatically after this. */
+export const TECH_YEARS_AS_OF = 'Dec 2026';
+
+/**
+ * Years of hands-on experience per technology = time since it was first used in a role,
+ * up to today (the usual way experience is quoted on a CV).
+ */
+export function computeTechYears(now = new Date()): { tech: string; years: number; roles: number; since: number }[] {
+  const firstUsed = new Map<string, number>();
   const roles = new Map<string, number>();
+  const nowM = now.getFullYear() * 12 + now.getMonth();
   for (const exp of EXPERIENCES) {
-    const [start, end] = exp.period.split(/[–-]/);
-    const span = Math.max(1, parseMonth(end, now) - parseMonth(start, now));
-    for (const tech of exp.stack) {
-      months.set(tech, (months.get(tech) ?? 0) + span);
+    if (!/[A-Za-z]{3}\s+\d{4}/.test(exp.period)) continue; // skip education-style periods
+    const [start] = exp.period.split(/[–-]/);
+    const startM = parseMonth(start, now);
+    const techs = new Set(exp.stack.flatMap((t) => [t, ...(IMPLIED_TECH[t] ?? [])]));
+    for (const tech of techs) {
+      firstUsed.set(tech, Math.min(firstUsed.get(tech) ?? Infinity, startM));
       roles.set(tech, (roles.get(tech) ?? 0) + 1);
     }
   }
-  return [...months.entries()]
-    .map(([tech, m]) => ({ tech, years: Math.round((m / 12) * 10) / 10, roles: roles.get(tech) ?? 0 }))
-    .sort((a, b) => b.years - a.years);
+  for (const tech of Object.keys(TECH_YEARS_OVERRIDE)) {
+    if (!firstUsed.has(tech)) roles.set(tech, 0);
+    firstUsed.set(tech, parseMonth(TECH_YEARS_AS_OF, now) - Math.round(TECH_YEARS_OVERRIDE[tech] * 12));
+  }
+  return [...firstUsed.entries()]
+    .map(([tech, m]) => ({
+      tech,
+      years: Math.round(((nowM - m) / 12) * 10) / 10,
+      roles: roles.get(tech) ?? 0,
+      since: Math.floor(m / 12),
+    }))
+    .sort((a, b) => b.years - a.years || b.roles - a.roles);
+}
+
+/** "8+ yrs" style label used across the site. */
+export function formatYears(years: number): string {
+  if (years < 1) return '<1 yr';
+  return `${years.toFixed(1)} yrs`;
 }
 
 export const CAREER_START = 'Sep 2018';
